@@ -67,9 +67,10 @@
 </template>
 
 <script setup>
+
 import { ref } from 'vue'
 
-const API_BASE = 'http://localhost:8000'
+const API_BASE = import.meta.env.VITE_API_BASE_URL
 
 const newFunction = ref('def handler(event):\n    return {"message": f"Hello {event[\'name\']}"}')
 const functionId = ref('')
@@ -80,7 +81,7 @@ const logs = ref('')
 
 async function uploadFunction() {
   try {
-    const res = await fetch(`${API_BASE}/functions/`, {
+    const res = await fetch(`${API_BASE}/api/functions/`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ code: newFunction.value }),
@@ -95,7 +96,7 @@ async function uploadFunction() {
 
 async function invokeFunction() {
   try {
-    const res = await fetch(`${API_BASE}/invoke/${functionId.value}`, {
+    const res = await fetch(`${API_BASE}/api/invoke/${functionId.value}`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: invokePayload.value,
@@ -110,7 +111,7 @@ async function invokeFunction() {
 
 async function fetchResult() {
   try {
-    const res = await fetch(`${API_BASE}/results/${functionId.value}/${taskId.value}`)
+    const res = await fetch(`${API_BASE}/api/results/${functionId.value}/${taskId.value}`)
     const data = await res.json()
     result.value = JSON.stringify(data, null, 2)
   } catch (err) {
@@ -120,7 +121,7 @@ async function fetchResult() {
 
 async function fetchLogs() {
   try {
-    const res = await fetch(`${API_BASE}/logs/${functionId.value}`)
+    const res = await fetch(`${API_BASE}/api/logs/${functionId.value}`)
     const data = await res.json()
     logs.value = JSON.stringify(data.logs, null, 2)
   } catch (err) {
