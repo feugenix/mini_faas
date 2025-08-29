@@ -1,0 +1,25 @@
+[tool.ruff]
+line-length = 120
+lint.select = ["E", "F", "I"]
+
+src = ["api-gateway", "task-service", "worker"]
+
+[project]
+name = "mini_faas"
+version = "0.1.0"
+description = "Mini FaaS project"
+requires-python = ">=3.10,<4.0"
+
+dependencies = [
+	"fastapi",
+	"uvicorn[standard]",
+	"httpx",
+	"redis",
+	"docker"
+]
+
+[project.optional-dependencies]
+dev = ["ruff"]
+
+[tool.poetry]
+package-mode = false
